@@ -56,45 +56,56 @@ A comprehensive FastAPI-based backend system for a food delivery platform, featu
 - **Containerization**: Docker
 - **ASGI Server**: Uvicorn
 
-## Installation
+## Docker Setup
 
-### Prerequisites
-- Python 3.11+
-- MySQL server
-- Docker (optional)
+### Using Docker Compose (Recommended)
 
-### Local Setup
+1. **Ensure Docker and Docker Compose are installed**
 
-1. **Clone the repository**
+2. **Navigate to the backend directory**
    ```bash
-   git clone <repository-url>
-   cd food_delivery_project/backend
+   cd backend
    ```
 
-2. **Create virtual environment**
+3. **Start all services**
    ```bash
-   python -m venv venv
-   source venv/Scripts/activate  # On Windows
-   # or
-   source venv/bin/activate     # On macOS/Linux
+   docker-compose up --build
    ```
 
-3. **Install dependencies**
+   This will start:
+   - MySQL database on port 3306
+   - FastAPI application on port 8000
+   - Redis for caching (optional)
+
+4. **Access the application**
+   - API: http://localhost:8000
+   - API Documentation: http://localhost:8000/docs
+   - MySQL: localhost:3306 (user: fooduser, password: foodpass123)
+
+5. **Stop services**
    ```bash
-   pip install -r requirements.txt
+   docker-compose down
    ```
 
-4. **Set up MySQL database**
-   - Create a MySQL database named `fooddb`
-   - Update database credentials in `app/database.py` if needed
-   - Default connection: `mysql+pymysql://fooduser:foodpass123@localhost:3306/fooddb`
-
-5. **Run the application**
+6. **View logs**
    ```bash
-   uvicorn app.main:app --reload
+   docker-compose logs -f app
    ```
 
-The API will be available at `http://localhost:8000`
+### Docker Services
+
+- **mysql**: MySQL 8.0 database with persistent data volume
+- **app**: FastAPI application built from Dockerfile
+- **redis**: Redis for rate limiting and caching
+
+### Environment Variables
+
+The application uses these environment variables (configured in docker-compose.yml):
+- `DATABASE_URL`: MySQL connection string
+- `SECRET_KEY`: JWT secret key
+- `ALGORITHM`: JWT algorithm (HS256)
+- `ACCESS_TOKEN_EXPIRE_MINUTES`: Access token expiry (15 minutes)
+- `REFRESH_TOKEN_EXPIRE_DAYS`: Refresh token expiry (7 days)
 
 ### Docker Setup
 
